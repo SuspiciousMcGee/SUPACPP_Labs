@@ -1,5 +1,6 @@
 #include <iostream>
 #include "FiniteFunctions.h"
+#include "CustomFunctions.h"
 #include <string>
 #include <fstream>
 #include <vector>
@@ -34,6 +35,11 @@ int main(){
     f.setOutfile("DefaultFunctionSimpson");
     f.plotData(data,150,true);
     f.plotFunction();
+
+    Normal normal_f;
+    normal_f.printInfo();
+
+
 
     return 0;
 }

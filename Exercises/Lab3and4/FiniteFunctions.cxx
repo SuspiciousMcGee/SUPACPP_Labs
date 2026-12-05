@@ -83,7 +83,6 @@ double FiniteFunction::integrate(int Ndiv){ //private
     return (dx/3.0) * sum;
 
 }
-
 double FiniteFunction::integral(int Ndiv) { //public
   if (Ndiv <= 0){
     std::cout << "Invalid number of divisions for integral, setting Ndiv to 1000" <<std::endl;
