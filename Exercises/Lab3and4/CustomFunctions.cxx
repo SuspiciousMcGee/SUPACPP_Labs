@@ -27,9 +27,9 @@ void Normal::setSigma(double s){
 void Normal::printInfo() {
 
     std::cout << "==== Normal Function Info : ====" << std::endl;
-    FiniteFunction::printInfo();  // range, integral, function 
-
-    std::cout << "mean: " << mean << '\n'
+    std::cout << "Range: [" << rangeMin() << ", " << rangeMax() << "]\n"
+              << "Integral: " << integral(1000) << '\n'
+              << "mean: " << mean << '\n'
               << "sigma: " << sigma << '\n';
 }
 
@@ -65,8 +65,9 @@ void CauchyLorentz::printInfo() {
 
      std::cout << "==== Cauchy Lorentz Function Info : ====" << std::endl;
 
-    FiniteFunction::printInfo();
-    std::cout << "x0: " << x0 << '\n'
+    std::cout << "Range: [" << rangeMin() << ", " << rangeMax() << "]\n"
+              << "Integral: " << integral(1000) << '\n' 
+              << "x0: " << x0 << '\n'
               << "gamma: " << gamma << '\n';
 }
 
@@ -129,8 +130,9 @@ void CrystalBall::printInfo() {
     const double N = 1.0 / (sigma * (C + D));
 
 
-    FiniteFunction::printInfo();
-    std::cout << "alpha: " << alpha << '\n'
+    std::cout << "Range: [" << rangeMin() << ", " << rangeMax() << "]\n"
+              << "Integral: " << integral(1000) << '\n'
+              << "alpha: " << alpha << '\n'
               << "n: " << n_param << '\n'
               << "A : " << A << '\n'
               << "B : " << B << '\n'
