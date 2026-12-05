@@ -7,6 +7,8 @@ class Normal : public FiniteFunction{
         Normal();
         void printInfo();
         double callFunction(double x);
+        void setMean(double m);
+        void setSigma(double s);
 
     private:
         double sigma;
@@ -19,6 +21,8 @@ class CauchyLorentz : public FiniteFunction{
         CauchyLorentz();
         void printInfo();
         double callFunction(double x);
+        void setGamma(double g);
+        void setX0(double xval);
 
     private:
         double gamma;
@@ -30,8 +34,14 @@ class CrystalBall : public FiniteFunction{
         CrystalBall();
         void printInfo();
         double callFunction(double x);
+        void setMean(double m);
+        void setSigma(double s);
+        void setAlpha(double a);
+        void setNparam(double n);
 
     private:
+        double mean;
+        double sigma;
         double alpha;
         double n_param;
 };
