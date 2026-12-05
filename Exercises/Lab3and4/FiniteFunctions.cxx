@@ -62,9 +62,28 @@ Integration by hand (output needed to normalise function when plotting)
 ###################
 */ 
 double FiniteFunction::integrate(int Ndiv){ //private
-  //ToDo write an integrator
-  return -99;  
+  // integrator: Using Simpson's rule (note to self -- implement integration rule choices if time allows)
+  // For n (even number) intervals dx simpson's rule is
+  // int(f(x)) = (dx/3)*(f(x0) + 4f(x1) + 2f(x2) + ... + 2f(x(n-2)) + 4f(x(n-1)) + f(xn) )
+  // coefficient is 2 if x is even and 4 if odd
+
+    if (Ndiv % 2 != 0) {
+        Ndiv++;
+    }
+
+    const double dx = (m_RMax - m_RMin)/Ndiv;
+
+    double sum = this->callFunction(m_RMax) + this->callFunction(m_RMin);
+
+    for(int i=1; i<Ndiv;i++){
+      const double x = m_RMin + i*dx;
+      sum += (i%2==0 ? 2.0 : 4.0) * this->callFunction(x);
+    }
+
+    return (dx/3.0) * sum;
+
 }
+
 double FiniteFunction::integral(int Ndiv) { //public
   if (Ndiv <= 0){
     std::cout << "Invalid number of divisions for integral, setting Ndiv to 1000" <<std::endl;

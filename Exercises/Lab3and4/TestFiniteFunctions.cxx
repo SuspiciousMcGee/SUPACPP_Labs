@@ -31,8 +31,9 @@ int main(){
     FiniteFunction f;
     f.setRangeMin(-10.);
     f.setRangeMax(10.);
+    f.setOutfile("DefaultFunctionSimpson");
     f.plotData(data,150,true);
     f.plotFunction();
 
-    return 1;
+    return 0;
 }
