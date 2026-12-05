@@ -39,6 +39,11 @@ int main(){
     Normal normal_f;
     normal_f.printInfo();
 
+    CauchyLorentz cl_f;
+    cl_f.printInfo();
+
+    CrystalBall cb_f;
+    cb_f.printInfo();
 
 
     return 0;

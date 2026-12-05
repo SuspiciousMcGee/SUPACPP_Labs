@@ -4,8 +4,7 @@
 
 class Normal : public FiniteFunction{
     public:
-       Normal(double mean = 0.0, double sigma = 1.0) : FiniteFunction(), sigma(sigma), mean(mean) {};
-
+        Normal();
         void printInfo();
         double callFunction(double x);
 
@@ -17,7 +16,7 @@ class Normal : public FiniteFunction{
 
 class CauchyLorentz : public FiniteFunction{
     public:    
-        CauchyLorentz(double x0 = 0.0, double gamma = 1.0) : FiniteFunction(), gamma(gamma), x0(x0) {};
+        CauchyLorentz();
         void printInfo();
         double callFunction(double x);
 
@@ -28,7 +27,7 @@ class CauchyLorentz : public FiniteFunction{
 
 class CrystalBall : public FiniteFunction{
     public:
-        CrystalBall(double alpha = 1.0, double n_param = 2.0) : FiniteFunction(), alpha(alpha), n_param(n_param) {};
+        CrystalBall();
         void printInfo();
         double callFunction(double x);
 
