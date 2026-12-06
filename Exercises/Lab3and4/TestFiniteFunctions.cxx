@@ -33,7 +33,7 @@ int main(){
     f.setRangeMin(-10.);
     f.setRangeMax(10.);
     f.setOutfile("DefaultFunctionSimpson");
-    f.plotData(data,150,true);
+    f.plotData(data,100,true);
     f.plotFunction();
 
     Normal normal_f;
@@ -42,27 +42,27 @@ int main(){
     normal_f.setRangeMin(-10.);
     normal_f.setRangeMax(10.);
     normal_f.printInfo();
-    normal_f.plotData(data,150,true);
+    normal_f.plotData(data,100,true);
     normal_f.plotFunction();
 
     CauchyLorentz cl_f;
-    cl_f.setGamma(2.0);
+    cl_f.setGamma(1.8);
     cl_f.setX0(-2.0);
     cl_f.setRangeMin(-10.);
     cl_f.setRangeMax(10.);
     cl_f.printInfo();
-    cl_f.plotData(data,150,true);
+    cl_f.plotData(data,100,true);
     cl_f.plotFunction();
 
     CrystalBall cb_f;
     cb_f.setMean(-2.0);
     cb_f.setSigma(2.0);
-    cb_f.setAlpha(1.5);
+    cb_f.setAlpha(5);
     cb_f.setNparam(3.0);
     cb_f.setRangeMin(-10.);
     cb_f.setRangeMax(10.);
     cb_f.printInfo();
-    cb_f.plotData(data,150,true);
+    cb_f.plotData(data,100,true);
     cb_f.plotFunction();
 
     return 0;
