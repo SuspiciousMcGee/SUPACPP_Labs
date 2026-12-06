@@ -46,4 +46,5 @@ class CrystalBall : public FiniteFunction{
         double n_param;
 };
 
+std::vector<double> SampleMET(FiniteFunction& function, double stddev, int Npoints);
 

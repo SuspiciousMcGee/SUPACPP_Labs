@@ -6,6 +6,7 @@
 #include <numbers>
 #include <cmath>
 #include <stdexcept>
+#include <random>
 // ========== Normal function ==============
 
 Normal::Normal() : FiniteFunction(), sigma(1.0), mean(0.0) {
@@ -171,4 +172,41 @@ double CrystalBall::callFunction(double x){
     return N * A * std::pow(B - t, -n_param);
 }
 
+std::vector<double> SampleMET(FiniteFunction& function, double stddev, int Npoints){
+
+    unsigned int seed = 42;
+    const double r_min = function.rangeMin();
+    const double r_max = function.rangeMax();
+
+ 
+        std::mt19937 mtEngine{seed};
+        
+        std::uniform_real_distribution<double> uniform(r_min,r_max);
+        double xi = uniform(mtEngine);
+
+        std::vector<double> sampled_pts;
+
+    for(int i=0;i<Npoints;i++){
+
+        std::normal_distribution<double> normal{xi, stddev};
+        const double y = normal(mtEngine);
+
+        const double f_xi = function.callFunction(xi); 
+        const double f_y = function.callFunction(y);
+
+        const double acceptance = std::min( f_y/f_xi , 1.0 );
+
+        std::uniform_real_distribution<double> uniformT(0.0,1.0);
+        const double T = uniformT(mtEngine);
+
+        if(T < acceptance){
+            xi = y;
+        }
+        
+        sampled_pts.push_back(xi);
+    }
+
+
+    return sampled_pts;
+}
     
